@@ -1,7 +1,7 @@
 import React from 'react';
 import heroImg from '../assets/hero.png';
 
-const LandingPage = ({ onLoginClick }) => {
+const LandingPage = ({ onLoginClick, onAboutClick }) => {
   return (
     <div className="fade-in">
       <nav className="navbar glass-card">
@@ -10,8 +10,6 @@ const LandingPage = ({ onLoginClick }) => {
           Bank<span>Blood</span>
         </div>
         <div className="nav-links">
-          <a href="#features">Technology</a>
-          <a href="#about">Safety</a>
           <button className="btn-primary" onClick={onLoginClick}>Admin Portal</button>
         </div>
       </nav>
@@ -19,10 +17,10 @@ const LandingPage = ({ onLoginClick }) => {
       <main className="hero-section">
         <div className="hero-content">
           <h1>Smart IoT Blood <span>Fridge</span> System</h1>
-          <p>Real-time monitoring and management for critical blood storage. Ensure safety with IoT telemetric data and smart inventory tracking.</p>
+          <p>The future of critical blood storage. Integrated with ESP32 sensors for real-time safety and intelligent inventory management.</p>
           <div className="hero-actions">
-            <button className="btn-primary" onClick={onLoginClick}>Start Dashboard</button>
-            <button className="btn-secondary">Technical Specs</button>
+            <button className="btn-primary" onClick={onLoginClick}>Admin Dashboard</button>
+            <button className="btn-secondary" onClick={onAboutClick}>About Us</button>
           </div>
         </div>
         <div className="hero-visual">
@@ -34,16 +32,19 @@ const LandingPage = ({ onLoginClick }) => {
 
       <section id="features" className="features-grid">
         <div className="feature-card glass-card">
-          <h3>Real-time IoT</h3>
-          <p>Live temperature and door status monitoring from ESP32 hardware.</p>
+          <div className="feat-icon">🌐</div>
+          <h3>IoT Telemetry</h3>
+          <p>Continuous monitoring of temperature stability and door security via smart hardware integration.</p>
         </div>
         <div className="feature-card glass-card">
-          <h3>Smart Inventory</h3>
-          <p>Automated expiration tracking and donor management system.</p>
+          <div className="feat-icon">🧬</div>
+          <h3>Life Tracking</h3>
+          <p>Intelligent expiration engine ensuring every blood bag is stored within its 42-day viability window.</p>
         </div>
         <div className="feature-card glass-card">
-          <h3>Safety Alerts</h3>
-          <p>Instant visual and auditory alarms for critical storage conditions.</p>
+          <div className="feat-icon">🛡️</div>
+          <h3>Admin Security</h3>
+          <p>Encrypted portal for authorized medical personnel to manage inventory and monitor health vitals.</p>
         </div>
       </section>
     </div>

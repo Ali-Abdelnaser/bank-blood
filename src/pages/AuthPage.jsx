@@ -19,8 +19,8 @@ const AuthPage = ({
       <div className="auth-card glass-card">
         <div className="auth-header">
           <div className="dot"></div>
-          <h1>{mode === 'login' ? 'Admin Login' : 'Secure Register'}</h1>
-          <p>{mode === 'login' ? 'Enter your credentials to access the dashboard' : 'Create a new admin account for the system'}</p>
+          <h1>Admin Portal Login</h1>
+          <p>Secure access for blood bank personnel</p>
         </div>
 
         {error && <div className="error-msg">{error}</div>}
@@ -35,17 +35,9 @@ const AuthPage = ({
             <input type="password" placeholder="••••••••" value={password} onChange={e => setPassword(e.target.value)} required />
           </div>
           <button type="submit" className="btn-primary auth-submit" disabled={loading}>
-            {loading ? 'Authenticating...' : (mode === 'login' ? 'Login to System' : 'Create Account')}
+            {loading ? 'Authenticating...' : 'Login to Dashboard'}
           </button>
         </form>
-
-        <div className="auth-footer">
-          {mode === 'login' ? (
-            <p>New admin? <span onClick={() => setMode('register')}>Create account</span></p>
-          ) : (
-            <p>Have account? <span onClick={() => setMode('login')}>Login here</span></p>
-          )}
-        </div>
       </div>
     </div>
   );

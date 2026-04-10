@@ -40,17 +40,34 @@ const Dashboard = ({
           <button className={activeTab === 'inventory' ? 'active' : ''} onClick={() => setActiveTab('inventory')}>Inventory</button>
         </div>
         <div className="user-profile">
-          <span>{user?.email}</span>
-          <button className="btn-logout" onClick={handleLogout}>Logout</button>
+          <div className="profile-trigger">
+            <div className="profile-icon">👤</div>
+            <span>Profile</span>
+            
+            {/* Professional Dropdown Menu */}
+            <div className="profile-dropdown glass-card">
+              <div className="dropdown-header">
+                <div className="user-avatar">{user?.displayName?.[0] || 'A'}</div>
+                <div className="user-meta">
+                  <strong>{user?.displayName || 'Admin User'}</strong>
+                  <span>{user?.email}</span>
+                </div>
+              </div>
+              <div className="dropdown-divider"></div>
+              <button className="dropdown-item logout-item" onClick={handleLogout}>
+                <span className="icon">🚀</span> Logout
+              </button>
+            </div>
+          </div>
         </div>
       </nav>
 
       <div className="tab-container">
         {activeTab === 'monitoring' && (
           <div className="tab-pane home-pane fade-in">
-            <div className="home-hero-stage">
-              {/* Main Temperature Gauge */}
-              <div className={`main-gauge-container ${!fridgeData.tempSafe ? 'temp-alert' : ''}`}>
+            <div className="home-central-stage">
+              {/* Main Temperature Hero */}
+              <div className={`main-gauge-container ${!fridgeData.tempSafe ? 'temp-alert' : 'temp-safe'}`}>
                 <div className="gauge-outer">
                   <div className="gauge-inner glass-card">
                     <span className="label">Live Temp</span>
@@ -66,30 +83,27 @@ const Dashboard = ({
                 </div>
               </div>
 
-              {/* Secondary Telemetry Grid */}
-              <div className="side-telemetry">
-                <div className={`status-display glass-card ${fridgeData.doorOpen ? 'door-warning' : ''} ${fridgeData.doorAlarm ? 'emergency-blink' : ''}`}>
-                  <div className="st-icon">{fridgeData.doorOpen ? '🔓' : '🔒'}</div>
-                  <div className="st-info">
-                    <label>DOOR STATUS</label>
-                    <h3>{fridgeData.doorOpen ? 'OPEN' : 'SECURED'}</h3>
-                  </div>
+              {/* Vitals Horizontal Dock */}
+              <div className="vitals-dock">
+                {/* Door Vital */}
+                <div className={`vital-capsule glass-card ${fridgeData.doorOpen ? 'warning' : 'safe'} ${fridgeData.doorAlarm ? 'emergency' : ''}`}>
+                  <div className="capsule-icon">{fridgeData.doorOpen ? '🔓' : '🔒'}</div>
+                  <div className="capsule-label">DOOR: {fridgeData.doorOpen ? 'OPEN' : 'SECURED'}</div>
+                  <div className="capsule-wave"><span></span><span></span><span></span></div>
                 </div>
 
-                <div className="status-display glass-card">
-                  <div className="st-icon health-beat">⚡</div>
-                  <div className="st-info">
-                    <label>POWER FEED</label>
-                    <h3 className="text-success">STABLE</h3>
-                  </div>
+                {/* Power Vital */}
+                <div className="vital-capsule glass-card safe">
+                  <div className="capsule-icon health-beat">⚡</div>
+                  <div className="capsule-label">POWER: NOMINAL</div>
+                  <div className="capsule-wave"><span></span><span></span><span></span></div>
                 </div>
 
-                <div className="status-display glass-card">
-                  <div className="st-icon rotating">⚙️</div>
-                  <div className="st-info">
-                    <label>SYNC STATUS</label>
-                    <h3 className="text-secondary">ACTIVE</h3>
-                  </div>
+                {/* Sync Vital */}
+                <div className="vital-capsule glass-card secondary">
+                  <div className="capsule-icon rotating">⚙️</div>
+                  <div className="capsule-label">DATA: SYNCED</div>
+                  <div className="capsule-wave"><span></span><span></span><span></span></div>
                 </div>
               </div>
             </div>

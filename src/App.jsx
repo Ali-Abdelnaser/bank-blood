@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { auth, rtdb, db } from './firebase';
-import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "firebase/auth";
+import { signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged, signOut, updateProfile } from "firebase/auth";
 import { ref, onValue, set } from "firebase/database";
 import { collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, updateDoc } from "firebase/firestore";
 
@@ -8,6 +8,7 @@ import { collection, addDoc, onSnapshot, deleteDoc, doc, query, orderBy, updateD
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
 import Dashboard from './pages/Dashboard';
+import AboutPage from './pages/AboutPage';
 
 // Components
 import CustomAlert from './components/CustomAlert';
@@ -27,6 +28,7 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [showAddModal, setShowAddModal] = useState(false);
+  const [name, setName] = useState(''); // جديد: لحفظ الاسم عند التسجيل
   const [editingBag, setEditingBag] = useState(null); // جديد: لمتابعة التعديل
   const [searchTerm, setSearchTerm] = useState(''); // جديد: للبحث
   const [filterType, setFilterType] = useState('All'); // جديد: للفلترة
@@ -126,8 +128,9 @@ function App() {
     try {
       if (mode === 'login') await signInWithEmailAndPassword(auth, email, password);
       else {
-        await createUserWithEmailAndPassword(auth, email, password);
-        showAlert("Welcome!", "Account created successfully. Welcome to Bank Blood.", "success");
+        const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+        await updateProfile(userCredential.user, { displayName: name });
+        showAlert("Welcome!", "Account created successfully.", "success");
       }
     } catch (err) {
       showAlert("Auth Error", err.message, "danger");
@@ -253,8 +256,10 @@ function App() {
             editingBag={editingBag} setEditingBag={setEditingBag}
           />
         );
+      case 'about':
+        return <AboutPage onBack={() => setView('landing')} />;
       default:
-        return <LandingPage onLoginClick={() => setView('login')} />;
+        return <LandingPage onLoginClick={() => setView('login')} onAboutClick={() => setView('about')} />;
     }
   };
 
