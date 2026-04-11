@@ -66,8 +66,8 @@ const Dashboard = ({
         {activeTab === 'monitoring' && (
           <div className="tab-pane home-pane fade-in">
             <div className="home-central-stage">
-              {/* Main Temperature Hero */}
               <div className={`main-gauge-container ${!fridgeData.tempSafe ? 'temp-alert' : 'temp-safe'}`}>
+                <div className="gauge-background-ring"></div>
                 <div className="gauge-outer">
                   <div className="gauge-inner glass-card">
                     <span className="label">Live Temp</span>
@@ -77,7 +77,7 @@ const Dashboard = ({
                     </div>
                     <div className="status-badge">
                       <span className="pulse-dot"></span>
-                      {fridgeData.tempSafe ? 'SYSTEM OPTIMIZED' : 'CRITICAL WARNING'}
+                      <span>{fridgeData.tempSafe ? 'SYSTEM OPTIMIZED' : 'CRITICAL WARNING'}</span>
                     </div>
                   </div>
                 </div>
