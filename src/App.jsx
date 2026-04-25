@@ -202,17 +202,6 @@ function App() {
     );
   };
 
-  const simulateDeviceData = () => {
-    const randomTemp = (Math.random() * (8 - 1) + 1).toFixed(1);
-    const isDoorOpen = Math.random() > 0.8;
-    set(ref(rtdb, 'fridge'), {
-      temp: parseFloat(randomTemp),
-      tempSafe: randomTemp >= 2 && randomTemp <= 6,
-      doorOpen: isDoorOpen,
-      doorAlarm: isDoorOpen && Math.random() > 0.5
-    });
-  };
-
   // Render Logic
   if (authLoading) {
     return (
@@ -242,7 +231,6 @@ function App() {
             handleLogout={() => signOut(auth)}
             activeTab={activeTab} setActiveTab={setActiveTab}
             fridgeData={fridgeData}
-            simulateDeviceData={simulateDeviceData}
             inventory={filteredInventory}
             stockCounts={stockCounts}
             searchTerm={searchTerm} setSearchTerm={setSearchTerm}

@@ -9,7 +9,6 @@ const Dashboard = ({
   activeTab, 
   setActiveTab, 
   fridgeData, 
-  simulateDeviceData, 
   inventory, 
   stockCounts,
   searchTerm,
@@ -72,7 +71,7 @@ const Dashboard = ({
                   <div className="gauge-inner glass-card">
                     <span className="label">Live Temp</span>
                     <div className="value-group">
-                      <span className="current-value">{fridgeData.temp}</span>
+                      <span className="current-value">{fridgeData.temperature}</span>
                       <span className="unit">°C</span>
                     </div>
                     <div className="status-badge">
@@ -92,10 +91,10 @@ const Dashboard = ({
                   <div className="capsule-wave"><span></span><span></span><span></span></div>
                 </div>
 
-                {/* Power Vital */}
-                <div className="vital-capsule glass-card safe">
-                  <div className="capsule-icon health-beat">⚡</div>
-                  <div className="capsule-label">POWER: NOMINAL</div>
+                {/* Cooling Vital */}
+                <div className={`vital-capsule glass-card ${fridgeData.cooling_active ? 'safe' : 'secondary'}`}>
+                  <div className={`capsule-icon ${fridgeData.cooling_active ? 'health-beat' : ''}`}>❄️</div>
+                  <div className="capsule-label">COOLING: {fridgeData.cooling_active ? 'ACTIVE' : 'IDLE'}</div>
                   <div className="capsule-wave"><span></span><span></span><span></span></div>
                 </div>
 
@@ -108,14 +107,7 @@ const Dashboard = ({
               </div>
             </div>
 
-            <div className="simulation-dock">
-              <section className="simulation-tool glass-card">
-                <div className="sim-header">
-                  <h3>Hardware Control Simulator</h3>
-                  <button className="btn-primary" onClick={simulateDeviceData}>Generate IoT Telemetry</button>
-                </div>
-              </section>
-            </div>
+
           </div>
         )}
 
