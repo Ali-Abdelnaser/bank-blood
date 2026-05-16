@@ -218,6 +218,7 @@ function App() {
         return (
           <AuthPage 
             mode={mode} setMode={setMode} 
+            name={name} setName={setName}
             email={email} setEmail={setEmail} 
             password={password} setPassword={setPassword} 
             handleAuth={handleAuth} error={error} loading={loading}

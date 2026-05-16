@@ -71,7 +71,7 @@ const Dashboard = ({
                   <div className="gauge-inner glass-card">
                     <span className="label">Live Temp</span>
                     <div className="value-group">
-                      <span className="current-value">{fridgeData.temperature}</span>
+                      <p className="value">{typeof fridgeData.temperature === 'number' ? fridgeData.temperature : (typeof fridgeData.temp === 'number' ? fridgeData.temp : 0)}°C</p>
                       <span className="unit">°C</span>
                     </div>
                     <div className="status-badge">
